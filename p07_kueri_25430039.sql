@@ -1,4 +1,4 @@
-
+﻿
 -- =====================================================
 -- MODUL 7: MENJAWAB PERTANYAAN DENGAN SELECT
 -- Proyek: Klinik DS Sehat
@@ -9,7 +9,7 @@ USE klinik_039;
 
 -- KI-01
 -- Pertanyaan: Siapa saja pasien yang terdaftar?
--- Hasil yang diharapkan: Menampilkan identitas dan kontak pasien.
+-- Hasil: Menampilkan identitas dan kontak pasien.
 
 SELECT
     id_pasien,
@@ -20,9 +20,9 @@ FROM pasien
 ORDER BY nama_pasien ASC;
 
 
--- KI-01
+-- KI-02
 -- Pertanyaan: Siapa pasien yang namanya mengandung huruf a?
--- Hasil yang diharapkan: Menampilkan pasien dengan huruf a pada nama.
+-- Hasil: Menampilkan pasien dengan huruf a pada nama.
 
 SELECT
     id_pasien,
@@ -31,9 +31,9 @@ FROM pasien
 WHERE nama_pasien LIKE '%a%';
 
 
--- KI-01
+-- KI-03
 -- Pertanyaan: Apakah ada pasien yang alamat atau nomor teleponnya kosong?
--- Hasil yang diharapkan: Menampilkan pasien dengan data NULL, jika ada.
+-- Hasil: Menampilkan pasien dengan data NULL, jika ada.
 
 SELECT
     id_pasien,
@@ -45,9 +45,9 @@ WHERE alamat IS NULL
    OR no_telepon IS NULL;
 
 
--- KI-02
+-- KI-04
 -- Pertanyaan: Bagaimana daftar dokter dan spesialisasinya?
--- Hasil yang diharapkan: Menampilkan identitas dan spesialisasi dokter.
+-- Hasil: Menampilkan identitas dan spesialisasi dokter.
 -- Catatan: Jadwal dokter belum tersedia pada tabel dokter.
 
 SELECT
@@ -58,9 +58,9 @@ FROM dokter
 ORDER BY nama_dokter ASC;
 
 
--- KI-04
+-- KI-05
 -- Pertanyaan: Obat apa saja yang harganya antara Rp2.500 dan Rp6.000?
--- Hasil yang diharapkan: Menampilkan obat dalam rentang harga tersebut.
+-- Hasil: Menampilkan obat dalam rentang harga tersebut.
 
 SELECT
     id_obat,
@@ -71,9 +71,9 @@ WHERE harga BETWEEN 2500 AND 6000
 ORDER BY harga ASC;
 
 
--- KI-05
+-- KI-06
 -- Pertanyaan: Transaksi apa saja yang menggunakan pembayaran Tunai atau QRIS?
--- Hasil yang diharapkan: Menampilkan transaksi dengan kedua metode tersebut.
+-- Hasil: Menampilkan transaksi dengan kedua metode tersebut.
 
 SELECT
     id_pembayaran,
@@ -84,9 +84,9 @@ FROM pembayaran
 WHERE metode_pembayaran IN ('Tunai', 'QRIS');
 
 
--- KI-05
+-- KI-07
 -- Pertanyaan: Transaksi pembayaran apa saja yang terjadi tanggal 1 sampai 7 Oktober 2026?
--- Hasil yang diharapkan: Menampilkan transaksi dalam rentang tanggal tersebut.
+-- Hasil: Menampilkan transaksi dalam rentang tanggal tersebut.
 
 SELECT
     id_pembayaran,
@@ -99,9 +99,9 @@ BETWEEN '2026-10-01' AND '2026-10-07'
 ORDER BY tanggal_pembayaran ASC;
 
 
--- KI-05
+-- KI-08
 -- Pertanyaan: Bagaimana kategori transaksi berdasarkan jumlah pembayaran?
--- Hasil yang diharapkan: Setiap transaksi diberi kategori berdasarkan total bayar.
+-- Hasil: Setiap transaksi diberi kategori berdasarkan total bayar.
 
 SELECT
     id_pembayaran,
@@ -114,9 +114,9 @@ SELECT
 FROM pembayaran;
 
 
--- KI-05
+-- KI-09
 -- Pertanyaan: Bagaimana tanggal pembayaran ditampilkan dalam format hari-bulan-tahun?
--- Hasil yang diharapkan: Tanggal ditampilkan dengan format DD-MM-YYYY.
+-- Hasil: Tanggal ditampilkan dengan format DD-MM-YYYY.
 
 SELECT
     id_pembayaran,
@@ -124,9 +124,9 @@ SELECT
 FROM pembayaran;
 
 
--- KI-01
+-- KI-10
 -- Pertanyaan: Bagaimana menampilkan kode dan nama pasien dalam satu kolom?
--- Hasil yang diharapkan: Kode dan nama pasien digabung, dengan nama huruf kapital.
+-- Hasil: Kode dan nama pasien digabung, dengan nama huruf kapital.
 
 SELECT
     CONCAT(id_pasien, ' - ', UPPER(nama_pasien)) AS identitas_pasien
